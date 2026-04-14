@@ -1,0 +1,128 @@
+# CIPHER Desktop Configuration
+# Generated: 2026-04-14
+
+api:
+  provider: "anthropic"  # anthropic or ollama
+  anthropic:
+    api_key: "${ANTHROPIC_API_KEY}"
+    model: "claude-sonnet-4-5"
+    temperature: 0.7
+    max_tokens: 4096
+    timeout_seconds: 30
+  ollama:
+    base_url: "http://localhost:11434"
+    model: "llama3.1"
+    temperature: 0.7
+
+memory:
+  type: "hybrid"  # chromadb + yaml
+  chromadb:
+    persist_dir: "./data/chroma"
+    collection_name: "cipher_memories"
+    embedding_model: "nomic-embed-text"  # local embeddings
+  yaml:
+    profile_path: "./data/user_profile.yaml"
+    history_path: "./data/conversation_history.yaml"
+
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  log_dir: "./logs"
+  max_file_size: 10485760  # 10 MB
+  retention_days: 30
+
+voice:
+  enabled: true  # Phase 2: Wake word + voice I/O
+  wake_word: "hey cipher"
+  porcupine:
+    access_key: "${PORCUPINE_ACCESS_KEY}"
+    sensitivity: 0.5
+    model_path: null  # Auto-download
+  stt:
+    provider: "faster-whisper"  # faster-whisper or google_cloud
+    model: "base"  # tiny, base, small, medium, large
+    device: "cuda"  # cuda or cpu
+    beam_size: 5
+    language: "en"
+  tts:
+    provider: "elevenlabs"  # elevenlabs or pyttsx3
+    fallback_provider: "pyttsx3"  # Fallback if ElevenLabs unavailable
+    elevenlabs:
+      api_key: "${ELEVENLABS_API_KEY}"
+      voice_id: "21m00Tcm4TlvDq8ikWAM"  # Rachel (calm, confident)
+      model: "eleven_turbo_v2"
+      stability: 0.5
+      similarity_boost: 0.75
+    pyttsx3:
+      rate: 140  # words per minute
+      volume: 0.9
+  vad:
+    provider: "webrtcvad"
+    aggressiveness: 2  # 0-3 (higher = more aggressive)
+    frame_duration_ms: 30
+    min_duration: 0.5  # seconds
+  audio:
+    input_device: null  # null = default
+    output_device: null  # null = default
+    sample_rate: 16000
+    chunk_size: 1024
+    format: "int16"
+  interrupt:
+    enabled: true  # Can stop response mid-playback
+    wake_word_interrupts: true
+
+server:
+  enabled: false  # Set to true for Phase 3
+  host: "127.0.0.1"
+  port: 8000
+  workers: 1
+  reload: false
+  cors_origins:
+    - "http://localhost:3000"     # Local dev
+    - "http://localhost:8081"     # Android emulator
+    - "http://10.0.2.2:8000"      # Android device
+  jwt_secret: "${CIPHER_JWT_SECRET}"
+  jwt_algorithm: "HS256"
+  jwt_expiration_hours: 24
+  
+sync:
+  enabled: true
+  engine: "json"  # json or automerge (automerge in Phase 3.5)
+  sqlite_db: "./data/cipher_sync.db"
+  sync_interval: 5.0  # seconds
+  max_sync_items: 100
+  
+pairing:
+  qr_code_enabled: true
+  qr_code_path: "./data/pairing_qr.png"
+  pin_length: 6
+  pin_expiration: 300  # 5 minutes
+  
+security:
+  auth_required: true
+  voice_auth_enabled: false  # Phase 2
+  confirm_destructive: true
+  audit_log_path: "./logs/audit.log"
+
+scheduler:
+  enabled: true
+  morning_briefing_time: "08:30"  # HH:MM
+  idle_check_interval: 300  # seconds
+  auto_summary_time: "22:00"
+
+user:
+  name: "Sir"  # Used in responses
+  timezone: "UTC"
+  persona:
+    tone: "sharp, concise, calmly confident"
+    style: "action-first"
+    honorific: "Sir"
+
+dev:
+  debug_mode: false
+  mock_tools: false
+  sandbox_timeout: 30
+
+ui:
+  tray_enabled: false  # Phase 2+
+  dashboard_enabled: false  # Phase 2+
+  dashboard_port: 7860

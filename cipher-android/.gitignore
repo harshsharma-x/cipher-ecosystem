@@ -1,0 +1,25 @@
+# Android
+.gradle/
+.idea/
+*.iml
+*.apk
+*.ap_
+*.dex
+*.class
+build/
+bin/
+gen/
+
+# IDE
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Project specific
+local.properties
+*.jks
+*.keystore
+.env
+.env.local

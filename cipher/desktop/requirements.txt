@@ -1,0 +1,55 @@
+# CIPHER Desktop - Requirements
+# Python 3.11+
+
+# API & AI
+anthropic==0.42.0
+ollama==0.3.1
+
+# Memory & Storage
+chromadb==0.5.5
+pyyaml==6.0.1
+
+# System & Process Management
+psutil==6.1.0
+python-dotenv==1.0.0
+
+# Configuration
+pydantic==2.8.2
+
+# Logging
+loguru==0.7.2
+
+# Async
+asyncio-contextmanager==1.0.0
+
+# Phase 2: Voice I/O
+porcupine==3.0.1  # Wake word detection
+faster-whisper==1.0.3  # STT
+elevenlabs==0.2.29  # TTS
+pyaudio==0.2.13  # Audio capture/playback
+pyttsx3==2.90  # Offline TTS fallback
+webrtcvad==4.1.1  # Voice Activity Detection
+pystray==0.19.4  # System tray
+
+# Phase 3: Desktop UI (Additional)
+# PyQt6==6.7.0  # Desktop UI
+# gradio==4.37.0  # Web dashboard
+
+# Phase 3: Server & Sync
+fastapi==0.115.0
+uvicorn==0.30.0
+websockets==14.1
+sqlalchemy==2.0.30
+pydantic-settings==2.2.1
+qrcode==8.0
+pillow==10.2.0
+python-multipart==0.0.6
+pyjwt==2.8.1
+# automerge==0.7.0  # CRDT sync (optional, using JSON for Phase 3)
+
+# Development & Testing
+pytest==7.4.4
+pytest-asyncio==0.24.0
+black==24.3.0
+flake8==7.1.1
+mypy==1.12.0

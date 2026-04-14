@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CIPHER</string>
+    <string name="app_description">AI Companion</string>
+    
+    <!-- Pairing -->
+    <string name="pairing_title">Pair Device</string>
+    <string name="pairing_qr_tab">QR Code</string>
+    <string name="pairing_manual_tab">Manual Entry</string>
+    <string name="pairing_url_hint">https://192.168.1.100:8000</string>
+    <string name="pairing_pin_hint">123456</string>
+    <string name="pairing_scan_button">Scan QR Code</string>
+    <string name="pairing_pair_button">Pair Device</string>
+    <string name="pairing_success">Device paired successfully!</string>
+    <string name="pairing_error">Pairing failed. Please check the server URL and PIN.</string>
+    
+    <!-- Chat -->
+    <string name="chat_input_hint">Ask CIPHER...</string>
+    <string name="chat_thinking">CIPHER is thinking...</string>
+    <string name="chat_send_button">Send</string>
+    <string name="chat_voice_button">Voice</string>
+    
+    <!-- Connection -->
+    <string name="connection_connecting">Connecting…</string>
+    <string name="connection_connected">Connected</string>
+    <string name="connection_disconnected">Disconnected</string>
+    <string name="connection_error">Connection Error</string>
+    
+    <!-- Permissions -->
+    <string name="permission_camera_rationale">CIPHER needs camera access to scan QR codes</string>
+    <string name="permission_microphone_rationale">CIPHER needs microphone access for voice input</string>
+    <string name="permission_location_rationale">CIPHER uses location for context awareness</string>
+    
+</resources>
